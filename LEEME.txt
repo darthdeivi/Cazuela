@@ -1,0 +1,36 @@
+CAZUELA, menú semanal (app web instalable)
+===========================================
+
+CONTENIDO
+  index.html              la app
+  manifest.webmanifest    datos de la app (nombre, iconos, pantalla completa)
+  sw.js                   permite usarla sin conexión
+  icon-*.png, apple-*.png iconos
+
+1) SUBIRLA A UN HOSTING GRATUITO (elige uno)
+
+  A) GitHub Pages
+     - Crea una cuenta en github.com y un repositorio nuevo.
+     - "Add file" > "Upload files": sube TODOS estos archivos (descomprimidos) y confirma.
+     - En el repositorio: Settings > Pages > "Deploy from a branch" > rama main, carpeta / (root) > Save.
+     - En uno o dos minutos te dará una dirección https://TU-USUARIO.github.io/NOMBRE-DEL-REPOSITORIO/
+
+  B) Netlify
+     - Entra en app.netlify.com/drop y arrastra la carpeta descomprimida.
+     - Crea una cuenta gratuita para que la dirección no caduque.
+
+  La dirección es pública, pero no contiene datos tuyos: tus recetas y menús se guardan solo en tu móvil.
+
+2) INSTALARLA EN EL MÓVIL
+  Android (Chrome): abre la dirección > menú ⋮ > "Instalar aplicación".
+  iPhone (Safari): abre la dirección > botón Compartir > "Añadir a pantalla de inicio".
+  Después abre siempre la app desde su icono.
+
+3) COPIA DE SEGURIDAD
+  Pestaña "Recetas", al final: "Exportar copia" guarda un archivo con todo.
+  "Importar copia" lo recupera (por ejemplo, tras cambiar de móvil o borrar datos).
+  Haz una copia de vez en cuando.
+
+4) ACTUALIZARLA
+  Sube los archivos nuevos al mismo sitio. La app se actualiza al abrirla con conexión
+  (a veces hace falta abrirla dos veces).
