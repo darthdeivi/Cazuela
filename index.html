@@ -218,7 +218,7 @@ function renderPlan(){
   document.getElementById('plan').innerHTML=`${wnav()}<div class="days">${days}</div><div class="sub" style="margin:10px 2px 0">${fmt(d,{weekday:'long',day:'numeric',month:'long'})}</div>${meals}<button class="btn gen" id="wk">📅 Ver semana completa</button>`;
 }
 function renderShop(){
-  const L=list(),tot=L.reduce((a,x)=>a+x.p,0),dn=L.filter(x=>done.has(x.n+'|'+x.u)).length;
+  const L=list(),dn=L.filter(x=>done.has(x.n+'|'+x.u)).length;
   const secs=SEC.map(s=>{
     const it=L.filter(x=>x.s===s).sort((a,b)=>a.n.localeCompare(b.n,'es'));
     if(!it.length)return '';
@@ -227,7 +227,7 @@ function renderShop(){
       return `<label class="item ${c?'done':''}"><input type="checkbox" data-k="${k}" ${c?'checked':''}><span class="n">${x.n}</span><span class="q">${qt(x)}</span>${x.m!==undefined?`<button class="x" data-rmi="${x.m}" aria-label="Quitar ${x.n}">✕</button>`:''}</label>`;
     }).join('')}</div>`;
   }).join('');
-  document.getElementById('shop').innerHTML=`<div class="total"><span>${dn} de ${L.length} en el carro</span><span>Total estimado <b>${tot.toFixed(0)} €</b></span></div>
+  document.getElementById('shop').innerHTML=`<div class="total"><span>${dn} de ${L.length} en el carro</span></div>
   <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${L.length}" aria-valuenow="${dn}"><div style="width:${L.length?dn/L.length*100:0}%"></div></div>
   ${secs}${addBox()}<button class="btn gen" id="copy">📋 Copiar lista</button>`;
   const b=document.getElementById('badge'),p=L.length-dn;b.textContent=p;b.style.display=p?'':'none';
@@ -450,7 +450,7 @@ function persist(){
 try{const L=JSON.parse(localStorage.getItem('cz_state')||'null');if(L&&L.s)apply(JSON.parse(L.s))}catch(_){}
 const COM={'Verdura y fruta':['Plátanos','Manzanas','Naranjas','Limones','Lechuga','Tomates','Cebollas','Ajos','Patatas','Zanahorias'],'Carne y pescado':['Pollo','Carne picada','Jamón cocido','Atún en lata','Salmón'],'Lácteos y huevos':['Leche','Huevos','Yogures','Queso','Mantequilla'],'Despensa':['Pan','Arroz','Pasta','Aceite de oliva','Sal','Azúcar','Café','Galletas'],'Hogar':['Papel higiénico','Detergente','Lavavajillas','Papel de cocina','Bolsas de basura','Suavizante','Limpiador multiusos','Esponjas']};
 let shAdd=false;
-const qt=x=>x.t!==undefined?x.t:qty(x.q,x.u);
+const qt=x=>x.t!==undefined?x.t:'';
 function addBox(){
   const chips=shAdd?SEC.map(s=>`<div class="sub" style="margin-top:8px">${s}</div><div class="chips">${COM[s].map(n=>`<button class="chip" data-addp="${s}|${n}">+ ${n}</button>`).join('')}</div>`).join(''):'';
   return `<div class="sec"><h3>Añadir producto</h3><div class="r2"><input class="tx" id="pN" placeholder="Producto" maxlength="60"><input class="tx" id="pQ" placeholder="Cantidad (opcional)" maxlength="20"></div><select class="tx" id="pS" aria-label="Sección">${SEC.map(s=>`<option>${s}</option>`).join('')}</select><div class="acts"><button class="btn pri" id="pAdd">Añadir</button><button class="btn" id="pList" aria-expanded="${shAdd}">${shAdd?'Ocultar lista':'Elegir de la lista'}</button></div>${chips}</div>`;
